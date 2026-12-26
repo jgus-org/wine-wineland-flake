@@ -52,6 +52,7 @@
             patches = [
               ./cert-path.patch
               ./standalone-user.patch
+              ./wayland-drag-size.patch
               ./test-initguid.patch
               ./test-linkage.patch
               ./test-stdarg.patch

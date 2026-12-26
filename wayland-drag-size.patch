@@ -1,0 +1,15 @@
+diff --git a/dlls/winewayland.drv/wayland_drag_source.c b/dlls/winewayland.drv/wayland_drag_source.c
+--- a/dlls/winewayland.drv/wayland_drag_source.c
++++ b/dlls/winewayland.drv/wayland_drag_source.c
+@@ -184,6 +184,9 @@ LRESULT WAYLAND_DragDropSource(HWND hwnd, UINT msg, const void *data, SIZE_T siz
+     case WINE_DRAG_DROP_SOURCE_START:
+-        if (!hwnd || !data || !(uris = wayland_export_files((void *)data, size, &size))) return FALSE;
+-        if (start_drag(hwnd, uris, size)) return TRUE;
++        {
++            size_t out_size = size;
++            if (!hwnd || !data || !(uris = wayland_export_files((void *)data, size, &out_size))) return FALSE;
++            if (start_drag(hwnd, uris, out_size)) return TRUE;
++        }
+         free(uris);
+         return FALSE;
+     }
