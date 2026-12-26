@@ -51,8 +51,8 @@
             ];
             patches = [
               ./cert-path.patch
-              ./gcc-15.patch
               ./standalone-user.patch
+              ./wayland-drag-size.patch
               ./test-initguid.patch
               ./test-linkage.patch
               ./test-stdarg.patch
